@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile | PSG College of Technologies</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --secondary: #f4b400;
+      --bg: #f7f9fc;
+      --text: #223;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #1b6fb2);
+      color: var(--white);
+      padding: 25px 40px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px 40px;
+    }
+
+    .taskbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .taskbar a {
+      text-decoration: none;
+      background: var(--primary);
+      color: var(--white);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .profile img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--secondary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #eef7ff;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 15px;
+      background: var(--primary);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Student Profile & Timetable</h2>
+    <p>PSG College of Technologies</p>
+  </header>
+
+  <div class="container">
+    <div class="taskbar">
+      <a href="academic.html">Academic</a>
+      <a href="leaves.html">Leaves</a>
+      <a href="exams.html">Exams</a>
+      <a href="circular.html">Circular</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="card">
+      <div class="profile">
+        <img id="studentPhoto" src="https://i.pravatar.cc/150?img=12" alt="Student photo" />
+        <div>
+          <h3>Student Details</h3>
+          <p><strong>Name:</strong> <span id="studentName">Asha Kumar</span></p>
+          <p><strong>Roll Number:</strong> <span id="studentRoll">BE-2026-041</span></p>
+          <p><strong>Program:</strong> <span id="studentProgram">B.E. Computer Science</span></p>
+          <p><strong>Department:</strong> <span id="studentDept">Computer Science and Engineering</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Weekly Timetable</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Course 1</th>
+            <th>Course 2</th>
+            <th>Course 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tbody id="timetableBody">
+          <tr><td>Monday</td><td>Engineering Mathematics</td><td>Digital Logic</td><td>Programming Lab</td></tr>
+          <tr><td>Tuesday</td><td>Data Structures</td><td>Computer Networks</td><td>Web Design</td></tr>
+          <tr><td>Wednesday</td><td>Operating Systems</td><td>DBMS</td><td>Communication Skills</td></tr>
+          <tr><td>Thursday</td><td>Microprocessors</td><td>Software Engineering</td><td>Project Work</td></tr>
+          <tr><td>Friday</td><td>Physics</td><td>English</td><td>Library</td></tr>
+        </tbody>
+      </table>
+      <a class="btn" href="index.html">Back to Login</a>
+    </div>
+  </div>
+  <script>
+    const profileData = {
+      abc: {
+        photo: 'https://i.pravatar.cc/150?img=12',
+        name: 'Asha Kumar',
+        roll: 'BE-2026-041',
+        program: 'B.E. Computer Science',
+        dept: 'Computer Science and Engineering',
+        timetable: [
+          ['Monday', 'Engineering Mathematics', 'Digital Logic', 'Programming Lab'],
+          ['Tuesday', 'Data Structures', 'Computer Networks', 'Web Design'],
+          ['Wednesday', 'Operating Systems', 'DBMS', 'Communication Skills'],
+          ['Thursday', 'Microprocessors', 'Software Engineering', 'Project Work'],
+          ['Friday', 'Physics', 'English', 'Library']
+        ]
+      },
+      def: {
+        photo: 'https://i.pravatar.cc/150?img=15',
+        name: 'Rohit Sharma',
+        roll: 'BE-2026-052',
+        program: 'B.E. Electronics and Communication',
+        dept: 'Electronics and Communication Engineering',
+        timetable: [
+          ['Monday', 'Circuit Theory', 'Signals & Systems', 'Lab II'],
+          ['Tuesday', 'Microprocessors', 'Digital Communication', 'Control Systems'],
+          ['Wednesday', 'Electromagnetics', 'VLSI Design', 'Technical Drawing'],
+          ['Thursday', 'Embedded Systems', 'Power Electronics', 'Project Work'],
+          ['Friday', 'Probability', 'English', 'Seminar']
+        ]
+      }
+    };
+
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    const user = getQueryParam('user') || 'abc';
+    const student = profileData[user] || profileData.abc;
+
+    document.getElementById('studentPhoto').src = student.photo;
+    document.getElementById('studentName').textContent = student.name;
+    document.getElementById('studentRoll').textContent = student.roll;
+    document.getElementById('studentProgram').textContent = student.program;
+    document.getElementById('studentDept').textContent = student.dept;
+
+    const timetableBody = document.getElementById('timetableBody');
+    timetableBody.innerHTML = student.timetable.map(row =>
+      `<tr><td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td>${row[3]}</td></tr>`
+    ).join('');
+  </script>
+</html>

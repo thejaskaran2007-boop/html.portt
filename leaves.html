@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaves | PSG College of Technologies</title>
+  <style>
+    :root { --primary:#0f4c81; --secondary:#f4b400; --bg:#f7f9fc; --text:#223; --white:#ffffff; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header { background:linear-gradient(135deg,var(--primary),#1b6fb2); color:var(--white); padding:25px 40px; }
+    .container { max-width:900px; margin:30px auto; padding:0 20px 40px; }
+    .card { background:var(--white); padding:25px; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.08); }
+    table { width:100%; border-collapse:collapse; margin-top:20px; }
+    th, td { border:1px solid #ddd; padding:12px; text-align:left; }
+    th { background:#eef7ff; }
+    .summary { display:grid; grid-template-columns:repeat(2,minmax(180px,1fr)); gap:16px; margin-top:20px; }
+    .summary div { background:#f9fbff; padding:16px; border-radius:10px; border:1px solid #e2e8f0; }
+    .btn { display:inline-block; margin-top:20px; padding:10px 15px; background:var(--primary); color:var(--white); text-decoration:none; border-radius:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Leaves</h2>
+    <p>PSG College of Technologies</p>
+  </header>
+  <div class="container">
+    <div class="card">
+      <h3>Leave Summary</h3>
+      <div class="summary">
+        <div>
+          <p><strong>Total Leaves Taken</strong></p>
+          <p>5 days</p>
+        </div>
+        <div>
+          <p><strong>Approved Leaves</strong></p>
+          <p>4 days</p>
+        </div>
+        <div>
+          <p><strong>Pending Requests</strong></p>
+          <p>1 request</p>
+        </div>
+        <div>
+          <p><strong>Remaining Balance</strong></p>
+          <p>3 days</p>
+        </div>
+      </div>
+
+      <h3>Leave Request History</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Reason</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>12 June 2026</td><td>Sick Leave</td><td>Fever and cold</td><td>Approved</td></tr>
+          <tr><td>22 June 2026</td><td>Medical Leave</td><td>Doctor appointment</td><td>Approved</td></tr>
+          <tr><td>28 June 2026</td><td>Personal Leave</td><td>Family matter</td><td>Approved</td></tr>
+          <tr><td>5 July 2026</td><td>Casual Leave</td><td>Important errand</td><td>Pending</td></tr>
+          <tr><td>15 July 2026</td><td>Study Leave</td><td>Exam preparation</td><td>Approved</td></tr>
+        </tbody>
+      </table>
+
+      <a class="btn" href="student-profile.html">Back to Student Profile</a>
+    </div>
+  </div>
+</body>
+</html>

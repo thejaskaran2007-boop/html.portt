@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSG College of Technologies</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --secondary: #f4b400;
+      --bg: #f7f9fc;
+      --text: #223;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #1b6fb2);
+      color: var(--white);
+      padding: 20px 40px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      padding: 60px 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p { font-size: 1.05rem; }
+
+    .card {
+      background: var(--white);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .login-box h2 { margin-top: 0; }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--secondary);
+      color: #222;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .note {
+      background: #eef7ff;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    .message {
+      margin-top: 12px;
+      font-weight: bold;
+      color: green;
+      display: none;
+    }
+
+    .dashboard {
+      display: none;
+      margin-top: 20px;
+      background: var(--white);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .student-profile {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    .student-photo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--secondary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #eef7ff;
+    }
+
+    section {
+      padding: 50px 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .grid div {
+      background: var(--white);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 25px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .about-grid img {
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      max-height: 320px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #0e2f48;
+      color: var(--white);
+    }
+
+    @media (max-width: 768px) {
+      .hero, .grid { grid-template-columns: 1fr; }
+      header { padding: 20px; }
+      section { padding: 35px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div><strong>PSG College of Technologies</strong></div>
+      <div>
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <h1>Welcome to PSG College of Technologies</h1>
+        <p>We offer quality education, modern facilities, and a strong learning environment for students who want to build successful futures.</p>
+      </div>
+
+      <div class="card login-box">
+        <h2>Student Login</h2>
+        <form id="loginForm">
+          <input type="text" id="username" placeholder="Username" required />
+          <input type="password" id="password" placeholder="Password" required />
+          <button type="submit">Login</button>
+        </form>
+        <div class="note">
+          Demo login:
+          <strong>abc</strong> / <strong>123</strong><br />
+          <strong>def</strong> / <strong>456</strong>
+        </div>
+        <div id="message" class="message">Login successful! Welcome to the portal.</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About Our College</h2>
+    <div class="about-grid">
+      <div>
+        <p>PSG College of Technologies is committed to excellence in education, innovation, and student growth. We prepare learners for successful careers and responsible citizenship.</p>
+      </div>
+      <div>
+        <img src="college.jpg" alt="PSG College of Technologies building" />
+      </div>
+    </div>
+  </section>
+
+  <section id="programs">
+    <h2>Popular Programs</h2>
+    <div class="grid">
+      <div>
+        <h3>Computer Science</h3>
+        <p>Learn programming, software engineering, and modern technology.</p>
+      </div>
+      <div>
+        <h3>Business Studies</h3>
+        <p>Build skills in management, finance, and entrepreneurship.</p>
+      </div>
+      <div>
+        <h3>Engineering</h3>
+        <p>Explore design, innovation, and practical problem-solving.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: admissions@psgcollegeoftechnologies.com</p>
+    <p>Phone: +1 555-0100</p>
+  </section>
+
+  <footer>
+    © 2026 PSG College of Technologies. All rights reserved.
+  </footer>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      if ((username === 'abc' && password === '123') || (username === 'def' && password === '456')) {
+        message.style.display = 'block';
+        message.textContent = 'Login successful! Redirecting to your profile...';
+        message.style.color = 'green';
+        setTimeout(function () {
+          window.location.href = 'student-profile.html?user=' + encodeURIComponent(username);
+        }, 800);
+      } else {
+        message.style.display = 'block';
+        message.textContent = 'Incorrect username or password. Please try again.';
+        message.style.color = 'red';
+      }
+    });
+  </script>
+</body>
+</html>
